@@ -4,7 +4,7 @@ import br.com.erikdev.tarefas.database.model.DisciplinaEntity;
 import br.com.erikdev.tarefas.database.model.TarefaEntity;
 import br.com.erikdev.tarefas.database.repository.IDisciplinaRepository;
 import br.com.erikdev.tarefas.database.repository.ITarefaRepository;
-import br.com.erikdev.tarefas.dto.AtulizarTarefaDto;
+import br.com.erikdev.tarefas.dto.AtualizarTarefaDto;
 import br.com.erikdev.tarefas.dto.TarefaDto;
 import br.com.erikdev.tarefas.enums.TarefaEnums;
 import br.com.erikdev.tarefas.exception.NotFoundException;
@@ -53,7 +53,7 @@ public class TarefaService {
         return tarefaRepository.findAllByStatus(TarefaEnums.CONCLUIDO);
     }
 
-    public TarefaEntity atualizarTarefa(UUID id, AtulizarTarefaDto dto) throws NotFoundException {
+    public TarefaEntity atualizarTarefa(UUID id, AtualizarTarefaDto dto) throws NotFoundException {
         TarefaEntity tarefaAtualiza = tarefaRepository.findById(id)
                 .orElseThrow(() -> new  NotFoundException("Id tarefa errado"));
 

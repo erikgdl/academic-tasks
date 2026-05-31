@@ -1,7 +1,7 @@
 package br.com.erikdev.tarefas.controller;
 
 import br.com.erikdev.tarefas.database.model.TarefaEntity;
-import br.com.erikdev.tarefas.dto.AtulizarTarefaDto;
+import br.com.erikdev.tarefas.dto.AtualizarTarefaDto;
 import br.com.erikdev.tarefas.dto.TarefaDto;
 import br.com.erikdev.tarefas.exception.NotFoundException;
 import br.com.erikdev.tarefas.service.TarefaService;
@@ -55,7 +55,7 @@ public class TarefaController {
 
     @PutMapping("/{id}")
     public ResponseEntity<TarefaEntity> atualizarTarefa(@PathVariable UUID id,
-                                                       @RequestBody @Valid AtulizarTarefaDto dto) throws NotFoundException {
+                                                       @RequestBody @Valid AtualizarTarefaDto dto) throws NotFoundException {
         TarefaEntity tarefa = tarefaService.atualizarTarefa(id, dto);
         return ResponseEntity.status(HttpStatus.OK).body(tarefa);
     }
