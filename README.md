@@ -13,10 +13,18 @@ API REST para organizar disciplinas e tarefas academicas, com persistencia em Po
 
 ## Funcionalidades
 
-- Cadastro e listagem de disciplinas
-- Cadastro e listagem de tarefas vinculadas a disciplinas
+- CRUD de disciplinas (criar, listar, atualizar, excluir)
+- CRUD de tarefas vinculadas a disciplinas (criar, listar, atualizar, excluir)
+- Listagem de tarefas por status (pendente, em andamento, concluido)
+- Atualizacao de status da tarefa via endpoint dedicado
 - Validacao de entrada com Bean Validation
 - Tratamento centralizado de erros (404)
+
+## Atualizacoes recentes
+
+- Endpoints de atualizar/excluir disciplina e tarefa
+- Filtros de tarefa por status e troca de status via PATCH
+- DTO separado para atualizar tarefa (sem disciplinaId)
 
 ## Requisitos
 
@@ -73,6 +81,8 @@ OpenAPI JSON:
 
 - `GET /v1/disciplina` lista todas as disciplinas
 - `POST /v1/disciplina` cria uma disciplina
+- `PUT /v1/disciplina/{id}` atualiza uma disciplina
+- `DELETE /v1/disciplina/{id}` exclui uma disciplina
 
 Body exemplo:
 
@@ -87,12 +97,28 @@ Body exemplo:
 
 - `GET /v1/tarefa` lista todas as tarefas
 - `POST /v1/tarefa` cria uma tarefa
+- `GET /v1/tarefa/pendente` lista tarefas pendentes
+- `GET /v1/tarefa/andamento` lista tarefas em andamento
+- `GET /v1/tarefa/concluido` lista tarefas concluidas
+- `PUT /v1/tarefa/{id}` atualiza uma tarefa
+- `PATCH /v1/tarefa/{id}/status` avanca o status (PENDENTE -> EM_ANDAMENTO -> CONCLUIDO)
+- `DELETE /v1/tarefa/{id}` exclui uma tarefa
 
 Body exemplo:
 
 ```json
 {
   "disciplinaId": "00000000-0000-0000-0000-000000000000",
+  "titulo": "Lista 01",
+  "descricao": "Exercicios de SQL",
+  "dataEntrega": "2026-06-30"
+}
+```
+
+Body exemplo (atualizar tarefa):
+
+```json
+{
   "titulo": "Lista 01",
   "descricao": "Exercicios de SQL",
   "dataEntrega": "2026-06-30"
@@ -115,7 +141,7 @@ Body exemplo:
 
 ## Erros
 
-Quando uma disciplina nao e encontrada (ex.: ao criar tarefa):
+Quando uma disciplina ou tarefa nao e encontrada:
 
 ```json
 {
@@ -138,3 +164,13 @@ src/main/java/br/com/erikdev/tarefas
 ├── exception
 └── handler
 ```
+
+## Mapeamento rapido
+
+- `controller`: endpoints REST
+- `service`: regras de negocio
+- `database/model`: entidades JPA
+- `database/repository`: acesso ao banco
+- `dto`: objetos de entrada da API
+- `enums`: status de tarefa
+- `exception` e `handler`: erros e tratamento global
